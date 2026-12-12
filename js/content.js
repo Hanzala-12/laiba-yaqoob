@@ -5,7 +5,9 @@
    • To remove a link, set it to ""  (it will disappear automatically).
    • To add an item to a list, copy one { ... }, block and edit it.
    • A list left empty  [ ]  hides that whole section from the website.
-   • Text in "about" and "news" can contain simple HTML like <strong>.
+   • Text in "about" and "news" can contain simple HTML like <strong>, but use bold rarely.
+   • Writing style: plain facts, sentence case, British spelling, no hype words
+     (see research/avoid-ai-look-guide.md, section 5.8).
    ===================================================================== */
 
 const SITE = {
@@ -18,7 +20,7 @@ const SITE = {
     lab: "",                               // e.g. "CERIS" or the research group name
     advisor: "",                           // e.g. "Prof. Name Surname"
     location: "Lisbon, Portugal",
-    tagline: "Making mobility safer and more sustainable through traffic engineering, data, and well-planned infrastructure.",
+    tagline: "I work on road safety and traffic engineering, and on using data to plan safer roads.",
     photo: "",                             // "" shows a placeholder circle. Her photo: "assets/photo-round.jpg"
     cv: "assets/cv.pdf",                   // put her CV in /assets with this name
     email: "laibayaqoob@tecnico.ulisboa.pt",
@@ -26,7 +28,7 @@ const SITE = {
 
     /* Optional: a line of degrees under her name. Left empty to keep the top of the page clean
        (the same information is in "Education" further down). To use it, fill it like this:
-       route: [ { degree: "B.S. Civil Engineering", where: "COMSATS", year: "2019 – 2023" }, ... ] */
+       route: [ { degree: "BS Civil Engineering", where: "COMSATS", year: "2019 – 2023" }, ... ] */
     route: [],
     links: {
       scholar: "",
@@ -40,14 +42,14 @@ const SITE = {
 
   /* ---------- 2. ABOUT ---------- */
   about: [
-    "I am a PhD student in the doctoral program in <strong>Transportation Systems</strong> at <strong>Instituto Superior Técnico</strong>, the engineering school of the University of Lisbon, working in transportation and traffic engineering. My interests center on road safety, traffic systems, and sustainable infrastructure, and on how data-driven methods such as machine learning can help plan transportation networks that are safer and more efficient.",
-    "I earned my M.S. in Civil Engineering (Transportation) at the <strong>National University of Sciences and Technology (NUST)</strong>, Pakistan, where I also worked as a Research Assistant. I hold a B.S. in Civil Engineering from <strong>COMSATS University, Abbottabad</strong>. In industry, I have worked as a Design Engineer at CIK Telecom Inc. and as an intern with Pakistan's National Highway Authority (NHA)."
+    "I am a PhD student in the Transportation Systems doctoral programme at Instituto Superior Técnico, the engineering school of the University of Lisbon. My interests are road safety, traffic systems and sustainable infrastructure, and how machine learning can help plan transport networks that are safer and work better.",
+    "I did my MS in Civil Engineering (Transportation) at the National University of Sciences and Technology (NUST) in Pakistan, where I was also a research assistant. Before that I studied civil engineering at COMSATS University, Abbottabad. Outside university I have worked as a design engineer at CIK Telecom Inc. and interned with Pakistan's National Highway Authority (NHA)."
   ],
   interests: [
-    "Traffic engineering & road safety",
-    "Transportation engineering & planning",
+    "Traffic engineering and road safety",
+    "Transportation engineering and planning",
     "Machine learning for transportation",
-    "Sustainable mobility & development",
+    "Sustainable mobility",
     "Infrastructure development",
     "Highway design"
   ],
@@ -55,14 +57,15 @@ const SITE = {
   /* ---------- 3. NEWS (newest first) ---------- */
   /* Empty = section hidden. Use it for real news only, e.g. a paper accepted, a talk, an award:
      { date: "2027-03", text: "Paper <strong>accepted</strong> at the TRB Annual Meeting." }
-     (Her degrees and jobs are already shown under Education & Experience.) */
+     (Her degrees and jobs are already shown under Education and experience.) */
   news: [
   ],
 
   /* ---------- 4. RESEARCH AREAS (3–4 work best) ---------- */
   /* Empty = section hidden. The "Research interests" list in About already covers her topics.
      Fill this in once she has specific projects to describe (her PhD topic, her thesis), like:
-     { icon: "fa-solid fa-traffic-light", title: "Project or topic", text: "Two sentences, in her own words.", tags: ["Tag"] } */
+     { title: "Project or topic", text: "Two plain sentences in her own words: the question, the method, the data.", tags: ["Tag"] }
+     The first one is shown larger, so put her main PhD project first. */
   research: [
   ],
 
@@ -88,21 +91,21 @@ const SITE = {
   /* ---------- 6. EDUCATION (newest first) ---------- */
   education: [
     {
-      degree: "Ph.D., Transportation Systems",
+      degree: "PhD, Transportation Systems",
       focus: "",
       school: "Instituto Superior Técnico (IST), University of Lisbon, Portugal",
       years: "2026 – present",
       note: "First year: Advanced Studies Diploma in Transportation Systems (2026/2027)."
     },
     {
-      degree: "M.S., Civil Engineering",
+      degree: "MS, Civil Engineering",
       focus: "Transportation Engineering",
       school: "National University of Sciences and Technology (NUST), Pakistan",
       years: "2023 – 2025",
       note: ""                              // e.g. "Thesis: ..."
     },
     {
-      degree: "B.S., Civil Engineering",
+      degree: "BS, Civil Engineering",
       focus: "",
       school: "COMSATS University Islamabad, Abbottabad Campus",
       years: "2019 – 2023",
@@ -117,15 +120,14 @@ const SITE = {
       org: "CIK Telecom Inc.",
       years: "Apr 2026 – present",
       points: [
-        "Applies transportation and traffic engineering to infrastructure-development projects.",
-        "Focuses on effective, sustainable solutions for traffic systems and road safety."
+        "Transportation and traffic engineering for infrastructure projects."
       ]
     },
     {
       role: "Research Assistant",
       org: "National University of Sciences and Technology (NUST)",
       years: "Jun 2024 – Dec 2025",
-      points: ["Full-time research in transportation and traffic engineering."]
+      points: ["Full-time research in traffic and transportation engineering."]
     },
     {
       role: "Intern",
@@ -143,13 +145,13 @@ const SITE = {
 
   /* ---------- 8. SKILLS ---------- */
   skills: [
-    { group: "Core expertise", items: ["Transportation Engineering", "Traffic Engineering", "Road Safety"] },
-    { group: "Methods", items: ["Machine Learning", "Data Analysis"] },
-    { group: "Planning & design", items: ["Infrastructure Development", "Sustainable Development", "Highway Design", "MS Project"] },
+    { group: "Core areas", items: ["Transportation engineering", "Traffic engineering", "Road safety"] },
+    { group: "Methods", items: ["Machine learning", "Data analysis"] },
+    { group: "Planning and design", items: ["Highway design", "Infrastructure planning", "Sustainable development", "MS Project"] },
     { group: "Languages", items: ["English (professional)", "Urdu (native)"] }
   ],
 
-  /* ---------- 9. AWARDS (newest first) — empty hides the box ---------- */
+  /* ---------- 9. AWARDS (newest first). Empty hides the box ---------- */
   awards: [
     // { year: "2025", title: "Award name", org: "Who gave it" },
   ],

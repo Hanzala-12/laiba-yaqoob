@@ -11,20 +11,15 @@
     const m = /^(\d{4})-(\d{1,2})/.exec(d || "");
     return m ? `${MONTHS[+m[2] - 1]} ${m[1]}` : esc(d);
   };
-  const initials = (name) => name.split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+  // Icons come from the inline SVG set at the top of index.html
+  const ico = (name) => `<svg class="ico" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
-  const SOCIAL = {
-    scholar: { icon: "ai ai-google-scholar", label: "Google Scholar" },
-    orcid: { icon: "ai ai-orcid", label: "ORCID" },
-    researchgate: { icon: "ai ai-researchgate", label: "ResearchGate" },
-    linkedin: { icon: "fa-brands fa-linkedin", label: "LinkedIn" },
-    github: { icon: "fa-brands fa-github", label: "GitHub" },
-    x: { icon: "fa-brands fa-x-twitter", label: "X" }
-  };
+  // Profile links are plain words with a small "opens elsewhere" arrow: no brand logos to redraw
+  const SOCIAL = { scholar: "Google Scholar", orcid: "ORCID", researchgate: "ResearchGate", linkedin: "LinkedIn", github: "GitHub", x: "X" };
   const socialsHTML = () =>
     Object.entries(P.links || {})
       .filter(([k, url]) => url && SOCIAL[k])
-      .map(([k, url]) => `<li><a href="${esc(url)}" target="_blank" rel="noopener"><i class="${SOCIAL[k].icon}" aria-hidden="true"></i>${SOCIAL[k].label}</a></li>`)
+      .map(([k, url]) => `<li><a href="${esc(url)}" target="_blank" rel="noopener">${SOCIAL[k]}${ico("out")}</a></li>`)
       .join("");
 
   /* ---------- Page meta ---------- */
@@ -52,24 +47,24 @@
   // One quiet line of plain text (no icons): affiliation · lab · advisor · city
   // each part is its own piece so the dots between them get even spacing, also where the line wraps
   $("#heroMeta").innerHTML = [
-    P.affiliation, P.lab, P.advisor && `Advisor: ${P.advisor}`, P.location
+    P.affiliation, P.lab, P.advisor && `Supervisor: ${P.advisor}`, P.location
   ].filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join("");
   if (P.openTo) {
     const o = $("#heroOpen");
     o.hidden = false;
-    o.innerHTML = `<i class="fa-solid fa-circle-check" aria-hidden="true"></i>${esc(P.openTo)}`;
+    o.textContent = P.openTo;
   }
 
   // Buttons: the first one is the solid (primary) button, the rest are outlined.
   const ctaButtons = (onGreen) => {
     const items = [
-      P.cv && { cls: "js-cv", href: P.cv, ext: true, icon: "fa-solid fa-file-arrow-down", text: "Download CV" },
-      P.email && { href: `mailto:${P.email}`, icon: "fa-solid fa-envelope", text: onGreen ? P.email : "Email me" },
-      !P.email && P.links && P.links.linkedin && { href: P.links.linkedin, ext: true, icon: "fa-brands fa-linkedin", text: "Connect on LinkedIn" },
-      !onGreen && (S.publications || []).length > 0 && { href: "#publications", icon: "fa-solid fa-book-open", text: "Publications" }
+      P.cv && { cls: "js-cv", href: P.cv, ext: true, icon: "download", text: "Download CV (PDF)" },
+      P.email && { href: `mailto:${P.email}`, icon: "mail", text: onGreen ? P.email : "Email Laiba" },
+      !P.email && P.links && P.links.linkedin && { href: P.links.linkedin, ext: true, icon: "out", text: "Connect on LinkedIn" },
+      !onGreen && (S.publications || []).length > 0 && { href: "#publications", text: "See publications" }
     ].filter(Boolean);
     return items.map((b) =>
-      `<a class="btn ${b.cls || ""}" href="${esc(b.href)}"${b.ext ? ' target="_blank" rel="noopener"' : ""}><i class="${b.icon}" aria-hidden="true"></i>${esc(b.text)}</a>`
+      `<a class="btn ${b.cls || ""}" href="${esc(b.href)}"${b.ext ? ' target="_blank" rel="noopener"' : ""}>${b.icon ? ico(b.icon) : ""}${esc(b.text)}</a>`
     ).join("");
   };
   // Style by position, so whichever button ends up first is the solid one
@@ -105,7 +100,7 @@
   if (portrait) portrait.hidden = true;
   // No photo set: show a neutral placeholder circle (same size and style as the real portrait)
   if (!P.photo && photoBox && portrait) {
-    photoBox.innerHTML = '<div class="hero__placeholder" role="img" aria-label="Photo coming soon"><i class="fa-solid fa-user" aria-hidden="true"></i></div>';
+    photoBox.innerHTML = '<div class="hero__placeholder" role="img" aria-label="Photo to be added"><svg aria-hidden="true"><use href="#i-person"/></svg></div>';
     portrait.hidden = false;
     document.querySelector(".hero").classList.add("has-photo");
   }
@@ -152,10 +147,11 @@
   /* ---------- Research ---------- */
   $("#researchGrid").innerHTML = (S.research || []).map((r) => `
     <article class="research-item">
-      <div class="research-item__icon"><i class="${esc(r.icon)}" aria-hidden="true"></i></div>
       <h3>${esc(r.title)}</h3>
-      <p>${esc(r.text)}</p>
-      <div class="tags">${(r.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+      <div class="research-item__body">
+        <p>${esc(r.text)}</p>
+        ${(r.tags || []).length ? `<p class="tags">${r.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</p>` : ""}
+      </div>
     </article>`).join("");
 
   /* ---------- Publications ---------- */
@@ -173,10 +169,10 @@
   const linkBtns = (p, i) => {
     const L = p.links || {};
     return [
-      L.doi && `<a class="pub-link" href="${esc(L.doi)}" target="_blank" rel="noopener"><i class="fa-solid fa-link" aria-hidden="true"></i>DOI</a>`,
-      L.pdf && `<a class="pub-link" href="${esc(L.pdf)}" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>PDF</a>`,
-      L.code && `<a class="pub-link" href="${esc(L.code)}" target="_blank" rel="noopener"><i class="fa-solid fa-code" aria-hidden="true"></i>Code</a>`,
-      `<button class="pub-link js-cite" type="button" data-i="${i}"><i class="fa-solid fa-quote-right" aria-hidden="true"></i>Cite</button>`
+      L.doi && `<a class="pub-link" href="${esc(L.doi)}" target="_blank" rel="noopener">DOI</a>`,
+      L.pdf && `<a class="pub-link" href="${esc(L.pdf)}" target="_blank" rel="noopener">PDF</a>`,
+      L.code && `<a class="pub-link" href="${esc(L.code)}" target="_blank" rel="noopener">Code</a>`,
+      `<button class="pub-link js-cite" type="button" data-i="${i}">Copy citation</button>`
     ].filter(Boolean).join("");
   };
 
@@ -206,7 +202,7 @@
           ${linkBtns(p, i)}
         </div>
       </div>
-    </li>`).join("") || `<li class="empty">Publications coming soon.</li>`;
+    </li>`).join("") || "";
 
   const types = ["all", ...new Set(pubs.map((p) => p.type))];
   const filters = $("#pubFilters");
@@ -246,7 +242,7 @@
 
   /* ---------- Education & experience ---------- */
   $("#eduLine").innerHTML = (S.education || []).map((e) => `
-    <li class="stop reveal">
+    <li class="stop">
       <div class="stop__years">${esc(e.years)}</div>
       <h4>${esc(e.degree)}</h4>
       <p class="stop__org">${esc(e.school)}</p>
@@ -254,7 +250,7 @@
       ${e.note ? `<p class="stop__note">${esc(e.note)}</p>` : ""}
     </li>`).join("");
   $("#expLine").innerHTML = (S.experience || []).map((x) => `
-    <li class="stop reveal">
+    <li class="stop">
       <div class="stop__years">${esc(x.years)}</div>
       <h4>${esc(x.role)}</h4>
       <p class="stop__org">${esc(x.org)}</p>
@@ -316,7 +312,9 @@
       document.getElementById("awards").classList.add("section--compact");
       h.lastChild.textContent = presentCols[0].querySelector(".label").textContent;
     } else {
-      h.lastChild.textContent = present.slice(0, -1).join(", ") + " & " + present[present.length - 1];
+      // Sentence case: "Awards, teaching and service"
+      const words = present.map((w, i) => (i ? w.toLowerCase() : w));
+      h.lastChild.textContent = words.slice(0, -1).join(", ") + " and " + words[words.length - 1];
     }
     document.querySelector('#navLinks a[href="#awards"]').textContent = present[0];
   }
@@ -338,11 +336,7 @@
   const root = document.documentElement;
   const themeBtn = $("#themeToggle");
   const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-  const syncIcon = () => {
-    const icon = themeBtn.querySelector("i");
-    icon.classList.toggle("fa-sun", isDark());
-    icon.classList.toggle("fa-moon", !isDark());
-  };
+  const syncIcon = () => themeBtn.querySelector("use").setAttribute("href", isDark() ? "#i-sun" : "#i-moon");
   syncIcon();
   themeBtn.addEventListener("click", () => {
     const next = isDark() ? "light" : "dark";
@@ -358,9 +352,7 @@
     links.classList.toggle("is-open", open);
     burger.setAttribute("aria-expanded", open);
     burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    const icon = burger.querySelector("i"); // swap classes (not innerHTML) so the clicked node stays in the DOM
-    icon.classList.toggle("fa-bars", !open);
-    icon.classList.toggle("fa-xmark", open);
+    burger.querySelector("use").setAttribute("href", open ? "#i-close" : "#i-menu"); // swap the icon, keep the clicked node
   };
   burger.addEventListener("click", () => setMenu(!links.classList.contains("is-open")));
   links.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
@@ -390,11 +382,5 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     document.querySelectorAll("main section[id]").forEach((s) => spy.observe(s));
 
-    const rev = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); rev.unobserve(en.target); } });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    document.querySelectorAll(".reveal").forEach((el) => rev.observe(el));
-  } else {
-    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-in"));
   }
 })();

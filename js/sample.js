@@ -19,15 +19,15 @@
   S.news = [
     { date: "2027-05", text: "Abstract <strong>accepted</strong> for oral presentation at a transportation research conference (sample)." },
     { date: "2027-03", text: "Completed the first-year <strong>Advanced Studies Diploma</strong> courses in Transportation Systems (sample)." },
-    { date: "2026-11", text: "Started the <strong>Ph.D. in Transportation Systems</strong> at Instituto Superior Técnico, Lisbon." },
-    { date: "2025-12", text: "Completed the <strong>M.S. in Civil Engineering</strong> at NUST and a research assistantship in traffic engineering." }
+    { date: "2026-11", text: "Started the <strong>PhD in Transportation Systems</strong> at Instituto Superior Técnico, Lisbon." },
+    { date: "2025-12", text: "Completed the <strong>MS in Civil Engineering</strong> at NUST and a research assistantship in traffic engineering." }
   ];
 
   S.research = [
-    { icon: "fa-solid fa-triangle-exclamation", title: "Road safety analysis", text: "Sample text: identifying where and why crashes happen, and which design or policy changes reduce them.", tags: ["Crash data", "Safety"] },
-    { icon: "fa-solid fa-traffic-light", title: "Traffic systems", text: "Sample text: how signals, junction layout and demand shape delay, flow and reliability on urban roads.", tags: ["Traffic flow", "Signals"] },
-    { icon: "fa-solid fa-brain", title: "Machine learning for transport", text: "Sample text: using data-driven models to predict traffic conditions and support planning decisions.", tags: ["Prediction", "Data"] },
-    { icon: "fa-solid fa-leaf", title: "Sustainable mobility", text: "Sample text: planning networks that move people safely while cutting emissions and cost.", tags: ["Planning", "Sustainability"] }
+    { title: "Road safety analysis", text: "Sample text: identifying where and why crashes happen, and which design or policy changes reduce them.", tags: ["Crash data", "Safety"] },
+    { title: "Traffic systems", text: "Sample text: how signals, junction layout and demand shape delay, flow and reliability on urban roads.", tags: ["Traffic flow", "Signals"] },
+    { title: "Machine learning for transport", text: "Sample text: using data-driven models to predict traffic conditions and support planning decisions.", tags: ["Prediction", "Data"] },
+    { title: "Sustainable mobility", text: "Sample text: planning networks that move people safely at lower emissions and cost.", tags: ["Planning", "Sustainability"] }
   ];
 
   S.publications = [
@@ -48,7 +48,7 @@
     },
     {
       type: "thesis", featured: false, status: "", year: 2025,
-      title: "Sample title: M.S. thesis on traffic engineering",
+      title: "Sample title: MS thesis on traffic engineering",
       authors: "L. Yaqoob",
       venue: "National University of Sciences and Technology (NUST), Pakistan",
       links: { doi: "", pdf: "", code: "" }
